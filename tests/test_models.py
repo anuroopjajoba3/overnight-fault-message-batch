@@ -39,6 +39,11 @@ def test_safety_code_rejects_anything_else(code, urgency, fix):
         "Grinding when braking.",
         "Steering wheel is stiff, no hurry.",
         "ABS light flickered once.",
+        "Pedal goes to the floor, no rush though.",
+        "The pedal feels spongy.",
+        "Car won't stop as quickly as it used to.",
+        "Wheel is really hard to turn in the parking lot.",
+        "It pulls to the left on the highway.",
     ],
 )
 def test_none_code_with_brake_or_steering_text_must_escalate(text):
@@ -50,8 +55,17 @@ def test_none_code_with_brake_or_steering_text_must_escalate(text):
     assert msg.requires_safety_escalation
 
 
-def test_none_code_without_safety_text_follows_normal_rules():
-    msg = FaultMessage(**record(vehicle_alert_code="NONE", message_text="Infotainment screen froze."))
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Infotainment screen froze.",
+        "Gas pedal cover is loose.",
+        "Wiper won't stop squeaking.",
+        "Steady hum from the rear speakers.",
+    ],
+)
+def test_none_code_without_safety_text_follows_normal_rules(text):
+    msg = FaultMessage(**record(vehicle_alert_code="NONE", message_text=text))
     assert not msg.requires_safety_escalation
 
 

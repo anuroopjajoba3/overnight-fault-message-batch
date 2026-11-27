@@ -22,7 +22,16 @@ NO_CODE = "NONE"
 
 # Brake or steering trouble described in free text. Deliberately broad:
 # a false positive escalates to a tow, a false negative leaves an unsafe car on the road.
-BRAKE_OR_STEERING = re.compile(r"\b(brak\w*|abs|steer\w*|epas)\b", re.IGNORECASE)
+BRAKE_OR_STEERING = re.compile(
+    r"\b(brak\w*|abs|steer\w*|epas)\b"
+    # Brake trouble described without the word "brake".
+    r"|\bpedal\b.*\b(floor|soft|spongy|sinks?|sinking)\b"
+    r"|\b(can'?t|cannot|won'?t|wouldn'?t|didn'?t|not)\s+stop(ping)?\b(?!\s+\w+ing\b)"
+    # Steering trouble described without the word "steering".
+    r"|\bwheel\b.*\b(stiff|locked|locks|hard to turn|heavy)\b"
+    r"|\bpulls?\s+(hard\s+)?to\s+the\s+(left|right)\b",
+    re.IGNORECASE,
+)
 
 ALLOWED_FIX_PATHS: dict[str, frozenset[str]] = {
     "safety_urgent": frozenset({"tow same day"}),

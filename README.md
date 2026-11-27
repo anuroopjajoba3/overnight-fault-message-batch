@@ -17,7 +17,13 @@ Records with missing fields, extra fields, wrong types, or values outside these 
 ## Rules
 
 - Safety codes `BRK_a001`, `BRK_w003`, `ABS_w002`, `ESP_w003`, `EPAS_a191` and `EPAS_w202` must be `safety_urgent` with `tow same day`.
-- Code `NONE` whose `message_text` mentions brake or steering trouble (brake, braking, ABS, steering, EPAS) must also be `safety_urgent` with `tow same day`, even if the owner says there's no rush.
+- Code `NONE` whose `message_text` mentions brake or steering trouble must also be `safety_urgent` with `tow same day`, even if the owner says there's no rush.
+  The text check matches:
+  - **Words:** brake, braking, ABS, steering and EPAS.
+  - **Plain-language brake trouble:** a pedal that goes to the floor or feels soft or spongy, or a car that won't or can't stop.
+  - **Plain-language steering trouble:** a wheel that is stiff, heavy, locked or hard to turn, or a car that pulls to the left or right.
+
+  It matches wording, not meaning, so negations like "no brake issues" still escalate (the safe direction).
 - `soon` must use `service center this week`.
 - `routine` must use `mobile service` or `remote support`.
 - `safety_urgent` must use `tow same day`.
