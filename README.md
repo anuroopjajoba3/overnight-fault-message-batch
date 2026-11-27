@@ -56,7 +56,11 @@ This repo was generated with Claude Code from the following prompt:
 
 ### One change made to the output
 
-The first version of `src/fault_batch/models.py` imported `Annotated` from the third-party `typing_extensions` package, which isn't listed as a dependency (it was only installed because Pydantic pulls it in). It was changed to import `Annotated` from the standard-library `typing` module, so the code relies only on declared dependencies. All tests still pass after the change.
+The first version only flagged a `NONE`-code message as brake/steering trouble if it used words like "brake", "steering", "ABS" or "EPAS". A message such as "pedal goes to the floor, no rush" would have slipped through as routine. After review, I asked Claude Code to also match plain-language descriptions of brake trouble (pedal to the floor, soft or spongy pedal, car won't or can't stop) and steering trouble (wheel stiff, heavy, locked or hard to turn, car pulls left or right).
+
+The first attempt also flagged "Wiper won't stop squeaking", so the "won't stop" pattern was narrowed to ignore "stop" followed by an "-ing" word. Tests now cover both the new phrases and look-alike messages that must not be flagged.
+
+A smaller fix was also made: `Annotated` is now imported from the standard-library `typing` module instead of `typing_extensions`, which isn't a declared dependency.
 
 ## Development
 
